@@ -14,7 +14,7 @@ async def speak(state: GameState):
     if chat_history:
         for chat in chat_history:
             history += f"{chat[0]}: {chat[1]}\n"
-    llm = ChatOpenAI(model="glm-4",  temperature=0.8, streaming=True)
+    llm = ChatOpenAI(model="deepseek-v3-250324",  temperature=0.8, streaming=True)
     role_prompt = ChatPromptTemplate.from_template(load_prompt("prompt/role.prompt"))
     chain = role_prompt|llm|StrOutputParser()
     rsp = chain.stream({"role": role, "roles": roles_str, "history": history,"waiting": waiting})
@@ -38,7 +38,7 @@ async def vote(state: GameState):
     history = ""
     for chat in chat_history:
         history += f"{chat[0]}: {chat[1]}\n"
-    llm = ChatOpenAI(model="glm-4",  temperature=0.01, streaming=True)
+    llm = ChatOpenAI(model="deepseek-v3-250324",  temperature=0.01, streaming=True)
     vote_prompt = ChatPromptTemplate.from_template(load_prompt("prompt/vote.prompt"))
     chain = vote_prompt|llm|JsonOutputParser()
     output = await chain.ainvoke({"role": role, "roles": roles_str, "history": history})

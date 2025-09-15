@@ -9,13 +9,13 @@ import json
 import chainlit as cl
 
 async def gen_and_dispatch_role(state: GameState):
-    roles = state['roles']
+    roles = state.get('roles')
     round = state['round'] + 1
-    human_role = state['human_role']
+    human_role = state.get('human_role')
     first_init = not roles
     # 初始化角色
     if first_init:
-        roles = ["亚里士多德","莫扎特","达芬奇","成吉思汗","克利奥帕特拉七世"]  
+        roles = ["牛顿","爱因斯坦","麦克斯韦","玻尔兹曼","薛定谔", "狄拉克"]  
         # 从roles中随机选取一个确定人类玩家角色
         human_role = random.choice(roles)
         roles_str = ','.join(roles)
@@ -50,7 +50,7 @@ def ask_for_speak(state: GameState):
         last_chat = chat_history[-1]
         last_chat_str = last_chat[0]+': '+last_chat[1]
         waiting_roles_str = ','.join(waiting)
-        llm = ChatOpenAI(model="glm-4",  temperature=0.01)
+        llm = ChatOpenAI(model="deepseek-v3-250324",  temperature=0.01)
         choose_prompt = ChatPromptTemplate.from_template(load_prompt("prompt/choose_speaker.prompt"))
         chain = choose_prompt|llm|StrOutputParser()
         role_chosen = chain.invoke({"history": last_chat_str, "waitings": waiting_roles_str})
